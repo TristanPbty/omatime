@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Omatime</title>
+  <meta name="description" content="Omatime — convertisseur timestamp/date, style Omarchy.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wallpaper" aria-hidden="true"><img src="assets/bg.webp" alt="" class="wallpaper-img"><div class="wallpaper-overlay"></div></div>
+  <header class="topbar">
+    <div class="topbar-left"><img src="assets/omarchy.png" alt="Omarchy" class="logo-mark"><span class="site-name">omatime</span></div>
+    <nav class="page-manager" aria-label="Pages">
+      <button class="ws active" data-page="home" data-index="1">1</button>
+      <button class="ws" data-page="desktop" data-index="2">2</button>
+    </nav>
+    <div class="topbar-right"><div class="theme-picker"><label class="theme-picker-label" for="theme-select" data-i18n="theme.label">thème</label><select id="theme-select" class="theme-select"><option value="tokyo-night">tokyo night</option></select></div></div>
+  </header>
+  <main class="desktop">
+    <section class="window" id="window">
+      <div class="window-bar"><div class="window-bar-left"><span class="window-dot"></span><span class="window-title"><span id="window-title-text">timestamp</span></span></div><div class="window-bar-right"><span class="window-meta" id="window-meta">1 / 2</span></div></div>
+      <div class="window-body"><article class="page active" id="page-home"><div class="link-page">
+        <p class="clock-label" data-i18n="hero.kicker">unix · date · iso</p>
+        <h1 class="hero-title" data-i18n-html="hero.title">Oma<span class="accent">time</span>.</h1>
+        <p class="page-lead hero-lead" data-i18n="hero.lead">Convertis les timestamps Unix en dates lisibles, et inversement.</p>
+        <div class="panel">
+          <div class="panel-title" data-i18n="now">Maintenant</div>
+          <div class="result-box" id="now-box"></div>
+        </div>
+        <div class="field-row">
+          <div class="panel"><div class="panel-title">Unix → Date</div>
+            <div class="field"><label for="ts-in">Timestamp (s ou ms)</label><input class="input" id="ts-in" type="number"></div>
+            <div class="btn-row"><button class="btn-primary" id="ts-conv">Convertir</button></div>
+            <div class="result-box" id="ts-out" style="margin-top:12px"></div>
+          </div>
+          <div class="panel"><div class="panel-title">Date → Unix</div>
+            <div class="field"><label for="date-in">Date locale</label><input class="input" id="date-in" type="datetime-local" step="1"></div>
+            <div class="btn-row"><button class="btn-primary" id="date-conv">Convertir</button></div>
+            <div class="result-box" id="date-out" style="margin-top:12px"></div>
+          </div>
+        </div>
+        <p class="disclaimer" data-i18n="disclaimer">Omatime — conversion locale.</p>
+      </div></article></div>
+    </section>
+    <section class="overview" id="overview" hidden>
+      <button class="overview-card" data-goto="home"><div class="overview-window"><div class="overview-bar"><span class="overview-dot"></span><span class="overview-title">timestamp</span></div><div class="overview-body"><p class="overview-heading">Oma<span class="accent">time</span>.</p><p class="overview-text">Convertisseur timestamp.</p></div></div></button>
+      <div class="sites-dock"><p class="sites-dock-label">sites</p><div class="sites-grid">
+        <a class="site-card" href="../omaclock/index.html"><div class="site-card-bar"><span class="overview-dot"></span><span class="overview-title">Omaclock</span></div><div class="site-card-body"><p class="site-card-name">Omaclock</p><p class="site-card-desc">Horloge</p></div></a>
+        <a class="site-card current" href="../omatime/index.html"><div class="site-card-bar"><span class="overview-dot"></span><span class="overview-title">Omatime</span></div><div class="site-card-body"><p class="site-card-name">Omatime</p><p class="site-card-desc">Timestamp</p></div></a>
+      </div></div>
+    </section>
+  </main>
+  <script src="assets/themes.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
